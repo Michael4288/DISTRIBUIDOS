@@ -82,7 +82,7 @@ def nuevo_prestamo(request):
                 {
                     'prestamo': prestamo,
                     'cuotas': plan['cuotas'],
-                    'cuota_fija': plan['cuota_fija'],
+                    'capital_fijo': plan['capital_fijo'],
                     'total_capital': plan['total_capital'],
                     'total_interes': plan['total_interes'],
                     'total_pagar': plan['total_pagar'],
@@ -114,7 +114,7 @@ def ver_plan_pagos(request, id):
         {
             'prestamo': prestamo,
             'cuotas': plan['cuotas'],
-            'cuota_fija': plan['cuota_fija'],
+            'capital_fijo': plan['capital_fijo'],
             'total_capital': plan['total_capital'],
             'total_interes': plan['total_interes'],
             'total_pagar': plan['total_pagar'],
@@ -208,27 +208,21 @@ def nueva_amortizacion(request, prestamo_id=None):
         )
         resumen_inicial = _resumen_prestamo(prestamo)
         saldo = resumen_inicial['saldo_pendiente']
-        capital_sugerido = Decimal('0.00')
-        interes_sugerido = Decimal('0.00')
+        capital = Decimal('0.00')
+        interes = Decimal('0.00')
         if saldo > 0 and prestamo.plazo > 0:
-            interes_sugerido = (
+            cuota_capital = (Decimal(prestamo.monto) / Decimal(prestamo.plazo)).quantize(
+                Decimal('0.01'), rounding=ROUND_HALF_UP
+            )
+            capital = min(saldo, cuota_capital)
+            interes = (
                 saldo * (prestamo.tasa_interes / Decimal('12') / Decimal('100'))
             ).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-            cuota_fija_dec = Decimal(str(plan_pagos({
-                'monto': prestamo.monto,
-                'plazo': prestamo.plazo,
-                'tasa_interes': prestamo.tasa_interes,
-                'fecha': prestamo.fecha,
-            })['cuota_fija']))
-            capital_sugerido = min(
-                saldo,
-                max(Decimal('0.00'), cuota_fija_dec - interes_sugerido)
-            )
 
         initial = {
             'prestamo': prestamo,
-            'capital': capital_sugerido,
-            'interes': interes_sugerido,
+            'capital': capital,
+            'interes': interes,
         }
 
     if request.method == 'GET':
@@ -274,26 +268,16 @@ def plan_pagos(datos):
     tasa_anual = float(datos['tasa_interes'])
     tasa_mensual = tasa_anual / 12 / 100
 
-    if tasa_mensual > 0:
-        factor = (1 + tasa_mensual) ** plazo
-        cuota_fija = saldo * (tasa_mensual * factor) / (factor - 1)
-    else:
-        cuota_fija = saldo / plazo
-
-    cuota_fija_redondeada = round(cuota_fija, 2)
+    capital_fijo = round(saldo / plazo, 2)
     cuotas = []
     total_capital = 0.0
     total_interes = 0.0
     total_pagar = 0.0
-
+#cambiada por capital fijo - Mihcael jara
     for p in range(1, plazo + 1):
         interes = round(saldo * tasa_mensual, 2)
-        if p < plazo:
-            capital_cuota = round(cuota_fija_redondeada - interes, 2)
-            amortizacion = cuota_fija_redondeada
-        else:
-            capital_cuota = round(saldo, 2)
-            amortizacion = round(capital_cuota + interes, 2)
+        capital_cuota = capital_fijo if p < plazo else round(saldo, 2)
+        amortizacion = round(capital_cuota + interes, 2)
 
         saldo = round(max(0.0, saldo - capital_cuota), 2)
         fecha = fecha + relativedelta(months=1)
@@ -312,7 +296,7 @@ def plan_pagos(datos):
         })
 
     return {
-        'cuota_fija': cuota_fija_redondeada,
+        'capital_fijo': capital_fijo,
         'cuotas': cuotas,
         'total_capital': total_capital,
         'total_interes': total_interes,

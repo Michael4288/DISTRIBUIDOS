@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabla de Amortización (Cuota Fija)</title>
+    <title>Tabla de Amortización (Capital Fijo)</title>
 </head>
 <body>
     <p>
-        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
-        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a> |
-        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
-        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
         <a href="{% url 'index_prestamos' %}">Lista de Préstamos Accedidos</a> |
+        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
+        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
+        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
+        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a>
     </p>
     <hr>
 
-    <h3>Tabla de Amortización del Préstamo (Cuota Fija)</h3>
+    <h3>Tabla de Amortización del Préstamo (Capital Fijo)</h3>
 
     <p>
         Socio: {{ prestamo.socio }}<br>
@@ -23,18 +23,18 @@
         Plazo: {{ prestamo.plazo }} meses<br>
         Tasa anual: {{ prestamo.tasa_interes }}%<br>
         Fecha: {{ prestamo.fecha|date:"d/m/Y" }}<br>
-        <b>Cuota fija mensual: Bs. {{ cuota_fija|floatformat:2 }}</b>
+        <b>Capital fijo mensual: Bs. {{ capital_fijo|floatformat:2 }}</b>
     </p>
 
     <table border="1" align="center" width="95%">
         <thead>
             <tr>
                 <th>Nro</th>
-                <th>Saldo</th>
-                <th>Cuota Fija</th>
-                <th>Interés</th>
-                <th>Capital</th>
                 <th>Fecha</th>
+                <th>Capital (Bs.)</th>
+                <th>Interés (Bs.)</th>
+                <th>Amortización / Cuota (Bs.)</th>
+                <th>Saldo (Bs.)</th>
             </tr>
         </thead>
         <tbody>
@@ -50,9 +50,9 @@
             <tr>
                 <td>{{ cuota.numero }}</td>
                 <td>{{ cuota.fecha|date:"d/m/Y" }}</td>
-                <td>{{ cuota.amortizacion|floatformat:2 }}</td>
                 <td>{{ cuota.capital|floatformat:2 }}</td>
                 <td>{{ cuota.interes|floatformat:2 }}</td>
+                <td>{{ cuota.amortizacion|floatformat:2 }}</td>
                 <td>{{ cuota.saldo|floatformat:2 }}</td>
             </tr>
             {% endfor %}
@@ -60,9 +60,9 @@
         <tfoot>
             <tr>
                 <td colspan="2"><b>Totales</b></td>
-                <td><b>{{ total_pagar|floatformat:2 }}</b></td>
                 <td><b>{{ total_capital|floatformat:2 }}</b></td>
                 <td><b>{{ total_interes|floatformat:2 }}</b></td>
+                <td><b>{{ total_pagar|floatformat:2 }}</b></td>
                 <td><b>0,00</b></td>
             </tr>
         </tfoot>

@@ -75,7 +75,7 @@ class FormNewAmortizacion(forms.Form):
             attrs={'type': 'date'}
         )
     )
-
+    
     cajera = forms.ModelChoiceField(
         queryset=Cajera.objects.select_related('persona').all(),
         label='Cajera:',
@@ -83,27 +83,3 @@ class FormNewAmortizacion(forms.Form):
         empty_label='-- Seleccione una cajera --'
     )
 
-    def clean(self):
-        cleaned_data = super().clean()
-        prestamo = cleaned_data.get('prestamo')
-        capital = cleaned_data.get('capital')
-        interes = cleaned_data.get('interes')
-
-        if capital is not None and interes is not None:
-            if capital + interes <= 0:
-                raise forms.ValidationError(
-                    'El monto total de la amortización (capital + interés) debe ser mayor a 0.'
-                )
-
-        if prestamo and capital is not None:
-            capital_pagado = (
-                prestamo.amortizaciones.aggregate(total=Sum('capital'))['total']
-                or Decimal('0.00')
-            )
-            saldo_pendiente = Decimal(prestamo.monto) - capital_pagado
-            if capital > saldo_pendiente:
-                raise forms.ValidationError(
-                    f'El capital ingresado (Bs. {capital:.2f}) supera el saldo pendiente del préstamo (Bs. {saldo_pendiente:.2f}).'
-                )
-
-        return cleaned_data

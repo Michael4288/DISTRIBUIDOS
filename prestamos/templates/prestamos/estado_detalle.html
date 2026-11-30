@@ -38,7 +38,7 @@
         {% if prestamo.vigente %}
             <a href="{% url 'amortizar_prestamo' prestamo.id %}">Registrar Amortización</a> |
         {% endif %}
-        <a href="{% url 'ver_plan_pagos' prestamo.id %}">Ver Tabla de Amortización (Cuota Fija)</a>
+        <a href="{% url 'ver_plan_pagos' prestamo.id %}">Ver Tabla de Amortización (Capital Fijo)</a>
     </p>
 
     <h4>Historial de Amortizaciones</h4>
