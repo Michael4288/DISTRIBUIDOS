@@ -7,7 +7,7 @@
 </head>
 <body>
     <p>
-        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'index_prestamos' %}">Lista de Préstamos Accedidos</a> |
         <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
         <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
         <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
@@ -20,7 +20,7 @@
     {% if resumen_inicial %}
     <p>
         Préstamo seleccionado: {{ resumen_inicial.prestamo }}<br>
-        Monto acordado: Bs. {{ resumen_inicial.prestamo.monto|floatformat:2 }} |
+        Monto accedido: Bs. {{ resumen_inicial.prestamo.monto|floatformat:2 }} |
         Capital pagado: Bs. {{ resumen_inicial.capital_pagado|floatformat:2 }} |
         Saldo pendiente: Bs. {{ resumen_inicial.saldo_pendiente|floatformat:2 }}
     </p>

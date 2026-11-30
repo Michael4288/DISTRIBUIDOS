@@ -7,7 +7,7 @@
 </head>
 <body>
     <p>
-        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'index_prestamos' %}">Lista de Préstamos Accedidos</a> |
         <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
         <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
         <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
@@ -18,7 +18,7 @@
     <h3>Estado del Préstamo #{{ prestamo.id }}</h3>
 
     Socio: {{ prestamo.socio }}<br>
-    Monto acordado: Bs. {{ prestamo.monto|floatformat:2 }}<br>
+    Monto accedido: Bs. {{ prestamo.monto|floatformat:2 }}<br>
     Plazo: {{ prestamo.plazo }} meses<br>
     Tasa anual: {{ prestamo.tasa_interes }}%<br>
     Fecha del préstamo: {{ prestamo.fecha|date:"d/m/Y" }}<br>
