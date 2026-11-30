@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Amortizaciones</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
+        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
+        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
+        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a>
+    </p>
+    <hr>
+
+    <h3>Lista de Amortizaciones</h3>
+
+    {% if prestamo_filtrado %}
+        <p>
+            Mostrando amortizaciones del préstamo: <b>{{ prestamo_filtrado }}</b>
+            (<a href="{% url 'lista_amortizaciones' %}">Ver todas</a>)
+        </p>
+    {% endif %}
+
+    <p><a href="{% url 'nueva_amortizacion' %}">Nueva Amortización</a></p>
+
+    <table border="1" align="center" width="95%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Préstamo / Socio</th>
+                <th>Fecha</th>
+                <th>Capital (Bs.)</th>
+                <th>Interés (Bs.)</th>
+                <th>Total Pagado (Bs.)</th>
+                <th>Cajera</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in amortizaciones %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ a.prestamo }}</td>
+                <td>{{ a.fecha|date:"d/m/Y" }}</td>
+                <td>{{ a.capital|floatformat:2 }}</td>
+                <td>{{ a.interes|floatformat:2 }}</td>
+                <td>{{ a.total|floatformat:2 }}</td>
+                <td>{{ a.cajera }}</td>
+                <td>
+                    <a href="{% url 'detalle_estado_prestamo' a.prestamo.id %}">Estado</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" align="center">No hay amortizaciones registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if amortizaciones %}
+        <tfoot>
+            <tr>
+                <td colspan="3"><b>Totales</b></td>
+                <td><b>{{ total_capital|floatformat:2 }}</b></td>
+                <td><b>{{ total_interes|floatformat:2 }}</b></td>
+                <td><b>{{ total_general|floatformat:2 }}</b></td>
+                <td colspan="2"></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</body>
+</html>

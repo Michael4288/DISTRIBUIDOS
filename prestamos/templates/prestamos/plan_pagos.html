@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Amortización (Cuota Fija)</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
+        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
+        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
+        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a>
+    </p>
+    <hr>
+
+    <h3>Tabla de Amortización del Préstamo (Cuota Fija)</h3>
+
+    <p>
+        Socio: {{ prestamo.socio }}<br>
+        Monto: Bs. {{ prestamo.monto|floatformat:2 }}<br>
+        Plazo: {{ prestamo.plazo }} meses<br>
+        Tasa anual: {{ prestamo.tasa_interes }}%<br>
+        Fecha: {{ prestamo.fecha|date:"d/m/Y" }}<br>
+        <b>Cuota fija mensual: Bs. {{ cuota_fija|floatformat:2 }}</b>
+    </p>
+
+    <table border="1" align="center" width="95%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Fecha</th>
+                <th>Cuota Fija (Bs.)</th>
+                <th>Capital (Bs.)</th>
+                <th>Interés (Bs.)</th>
+                <th>Saldo (Bs.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>{{ prestamo.fecha|date:"d/m/Y" }}</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>{{ prestamo.monto|floatformat:2 }}</td>
+            </tr>
+            {% for cuota in cuotas %}
+            <tr>
+                <td>{{ cuota.numero }}</td>
+                <td>{{ cuota.fecha|date:"d/m/Y" }}</td>
+                <td>{{ cuota.amortizacion|floatformat:2 }}</td>
+                <td>{{ cuota.capital|floatformat:2 }}</td>
+                <td>{{ cuota.interes|floatformat:2 }}</td>
+                <td>{{ cuota.saldo|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><b>Totales</b></td>
+                <td><b>{{ total_pagar|floatformat:2 }}</b></td>
+                <td><b>{{ total_capital|floatformat:2 }}</b></td>
+                <td><b>{{ total_interes|floatformat:2 }}</b></td>
+                <td><b>0,00</b></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p>
+        Intereses totales: Bs. {{ total_interes|floatformat:2 }}<br>
+        Total a pagar: Bs. {{ total_pagar|floatformat:2 }}
+    </p>
+
+    <p>
+        <a href="{% url 'nuevo_prestamos' %}">Registrar otro préstamo</a> |
+        <a href="{% url 'detalle_estado_prestamo' prestamo.id %}">Ver estado del préstamo</a> |
+        <a href="{% url 'index_prestamos' %}">Volver a préstamos</a>
+    </p>
+</body>
+</html>

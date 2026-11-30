@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Préstamos</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
+        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
+        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
+        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a>
+    </p>
+    <hr>
+
+    <h3>Estado de Préstamos</h3>
+
+    <p>
+        Filtrar:
+        <a href="{% url 'estado_prestamos' %}">Todos</a> |
+        <a href="{% url 'estado_prestamos' %}?estado=vigentes">Vigentes</a> |
+        <a href="{% url 'estado_prestamos' %}?estado=cancelados">Cancelados</a>
+    </p>
+
+    <table border="1" align="center" width="95%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Socio</th>
+                <th>Fecha</th>
+                <th>Monto Acordado (Bs.)</th>
+                <th>Capital Pagado (Bs.)</th>
+                <th>Interés Pagado (Bs.)</th>
+                <th>Saldo Pendiente (Bs.)</th>
+                <th>Cuotas</th>
+                <th>Avance</th>
+                <th>Estado</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in estados %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ e.prestamo.socio }}</td>
+                <td>{{ e.prestamo.fecha|date:"d/m/Y" }}</td>
+                <td>{{ e.prestamo.monto|floatformat:2 }}</td>
+                <td>{{ e.capital_pagado|floatformat:2 }}</td>
+                <td>{{ e.interes_pagado|floatformat:2 }}</td>
+                <td><b>{{ e.saldo_pendiente|floatformat:2 }}</b></td>
+                <td>{{ e.cuotas_pagadas }} / {{ e.prestamo.plazo }}</td>
+                <td>{{ e.porcentaje_pagado|floatformat:2 }}%</td>
+                <td>
+                    {% if e.prestamo.vigente %}
+                        Vigente
+                    {% else %}
+                        Cancelado
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'detalle_estado_prestamo' e.prestamo.id %}">Detalles</a>
+                    {% if e.prestamo.vigente %}
+                        | <a href="{% url 'amortizar_prestamo' e.prestamo.id %}">Amortizar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" align="center">No existen préstamos para este filtro.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if estados %}
+        <tfoot>
+            <tr>
+                <td colspan="3"><b>Totales</b></td>
+                <td><b>{{ total_acordado|floatformat:2 }}</b></td>
+                <td><b>{{ total_capital|floatformat:2 }}</b></td>
+                <td><b>{{ total_interes|floatformat:2 }}</b></td>
+                <td><b>{{ total_saldo|floatformat:2 }}</b></td>
+                <td colspan="4"></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</body>
+</html>

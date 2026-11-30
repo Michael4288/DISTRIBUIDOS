@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Estado de Préstamo</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_prestamos' %}">Préstamos Acordados</a> |
+        <a href="{% url 'nuevo_prestamos' %}">Nuevo Préstamo</a> |
+        <a href="{% url 'estado_prestamos' %}">Estado de Préstamos</a> |
+        <a href="{% url 'lista_amortizaciones' %}">Lista de Amortizaciones</a> |
+        <a href="{% url 'nueva_amortizacion' %}">Registrar Amortización</a>
+    </p>
+    <hr>
+
+    <h3>Estado del Préstamo #{{ prestamo.id }}</h3>
+
+    Socio: {{ prestamo.socio }}<br>
+    Monto acordado: Bs. {{ prestamo.monto|floatformat:2 }}<br>
+    Plazo: {{ prestamo.plazo }} meses<br>
+    Tasa anual: {{ prestamo.tasa_interes }}%<br>
+    Fecha del préstamo: {{ prestamo.fecha|date:"d/m/Y" }}<br>
+    Estado: {% if prestamo.vigente %}Vigente{% else %}Cancelado{% endif %}<br>
+    <br>
+    Capital pagado: Bs. {{ capital_pagado|floatformat:2 }}<br>
+    Interés pagado: Bs. {{ interes_pagado|floatformat:2 }}<br>
+    Total pagado: Bs. {{ total_pagado|floatformat:2 }}<br>
+    <b>Saldo pendiente de capital: Bs. {{ saldo_pendiente|floatformat:2 }}</b><br>
+    Cuotas registradas: {{ cuotas_pagadas }} / {{ prestamo.plazo }} ({{ porcentaje_pagado|floatformat:2 }}%)<br>
+
+    <p>
+        {% if prestamo.vigente %}
+            <a href="{% url 'amortizar_prestamo' prestamo.id %}">Registrar Amortización</a> |
+        {% endif %}
+        <a href="{% url 'ver_plan_pagos' prestamo.id %}">Ver Tabla de Amortización (Cuota Fija)</a>
+    </p>
+
+    <h4>Historial de Amortizaciones</h4>
+
+    <table border="1" align="center" width="90%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Fecha</th>
+                <th>Capital (Bs.)</th>
+                <th>Interés (Bs.)</th>
+                <th>Total Pagado (Bs.)</th>
+                <th>Cajera</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in amortizaciones %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ a.fecha|date:"d/m/Y" }}</td>
+                <td>{{ a.capital|floatformat:2 }}</td>
+                <td>{{ a.interes|floatformat:2 }}</td>
+                <td>{{ a.total|floatformat:2 }}</td>
+                <td>{{ a.cajera }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" align="center">Este préstamo aún no tiene amortizaciones registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if amortizaciones %}
+        <tfoot>
+            <tr>
+                <td colspan="2"><b>Totales</b></td>
+                <td><b>{{ capital_pagado|floatformat:2 }}</b></td>
+                <td><b>{{ interes_pagado|floatformat:2 }}</b></td>
+                <td><b>{{ total_pagado|floatformat:2 }}</b></td>
+                <td></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+
+    <p><a href="{% url 'estado_prestamos' %}">Volver</a></p>
+</body>
+</html>
