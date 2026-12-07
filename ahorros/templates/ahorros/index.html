@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Ahorros</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_ahorros' %}">Movimientos de Ahorros</a> |
+        <a href="{% url 'nuevo_deposito' %}">Nuevo Depósito</a> |
+        <a href="{% url 'nuevo_retiro' %}">Nuevo Retiro</a> |
+        <a href="{% url 'saldos_socios' %}">Saldos por Socio</a>
+    </p>
+    <hr>
+
+    <h3>Movimientos de Ahorros</h3>
+
+    <p>
+        Filtrar:
+        <a href="{% url 'index_ahorros' %}">Todos</a> |
+        <a href="{% url 'index_ahorros' %}?tipo=depositos">Depósitos</a> |
+        <a href="{% url 'index_ahorros' %}?tipo=retiros">Retiros</a>
+    </p>
+
+    <p>
+        Total movimientos: {{ ahorros|length }} |
+        Total depósitos: Bs. {{ total_depositos|floatformat:2 }} |
+        Total retiros: Bs. {{ total_retiros|floatformat:2 }} |
+        <b>Saldo neto: Bs. {{ saldo_neto|floatformat:2 }}</b>
+    </p>
+
+    <table border="1" align="center" width="95%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Fecha</th>
+                <th>Socio</th>
+                <th>Tipo</th>
+                <th>Depósito / Crédito (Bs.)</th>
+                <th>Retiro / Débito (Bs.)</th>
+                <th>Cajera</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in ahorros %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ a.fecha|date:"d/m/Y" }}</td>
+                <td>{{ a.socio }}</td>
+                <td>{{ a.tipo }}</td>
+                <td>{{ a.credito|floatformat:2 }}</td>
+                <td>{{ a.debito|floatformat:2 }}</td>
+                <td>{{ a.cajera }}</td>
+                <td>
+                    <a href="{% url 'extracto_socio' a.socio.id %}">Extracto</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" align="center">No hay movimientos de ahorro registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if ahorros %}
+        <tfoot>
+            <tr>
+                <td colspan="4"><b>Totales</b></td>
+                <td><b>{{ total_depositos|floatformat:2 }}</b></td>
+                <td><b>{{ total_retiros|floatformat:2 }}</b></td>
+                <td colspan="2"></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</body>
+</html>

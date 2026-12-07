@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Depósito</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_ahorros' %}">Movimientos de Ahorros</a> |
+        <a href="{% url 'nuevo_deposito' %}">Nuevo Depósito</a> |
+        <a href="{% url 'nuevo_retiro' %}">Nuevo Retiro</a> |
+        <a href="{% url 'saldos_socios' %}">Saldos por Socio</a>
+    </p>
+    <hr>
+
+    <h3>Registrar Depósito de Ahorro</h3>
+
+    {% if resumen_socio %}
+    <p>
+        Socio seleccionado: {{ resumen_socio.socio }}<br>
+        Total depósitos: Bs. {{ resumen_socio.total_depositos|floatformat:2 }} |
+        Total retiros: Bs. {{ resumen_socio.total_retiros|floatformat:2 }} |
+        <b>Saldo actual: Bs. {{ resumen_socio.saldo|floatformat:2 }}</b>
+    </p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Guardar Depósito</button>
+        <button type="reset">Borrar</button>
+        <a href="{% url 'index_ahorros' %}">Cancelar</a>
+    </form>
+</body>
+</html>

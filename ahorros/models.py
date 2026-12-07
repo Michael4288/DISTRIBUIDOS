@@ -11,6 +11,14 @@ class Ahorro(models.Model):
     socio = models.ForeignKey(Socio, on_delete=models.PROTECT, related_name='ahorros')
     cajera = models.ForeignKey(Cajera, on_delete=models.PROTECT, related_name='ahorros')
 
+    @property
+    def tipo(self):
+        if self.credito > 0 and self.debito == 0:
+            return 'Depósito'
+        if self.debito > 0 and self.credito == 0:
+            return 'Retiro'
+        return 'Movimiento'
+
     def __str__(self):
         return f"Ahorro - Socio: {self.socio} | Débito: {self.debito} | Crédito: {self.credito}"
 

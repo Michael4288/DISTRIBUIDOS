@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saldos de Ahorros por Socio</title>
+</head>
+<body>
+    <p>
+        <a href="{% url 'index_ahorros' %}">Movimientos de Ahorros</a> |
+        <a href="{% url 'nuevo_deposito' %}">Nuevo Depósito</a> |
+        <a href="{% url 'nuevo_retiro' %}">Nuevo Retiro</a> |
+        <a href="{% url 'saldos_socios' %}">Saldos por Socio</a>
+    </p>
+    <hr>
+
+    <h3>Saldos de Ahorros por Socio</h3>
+
+    <table border="1" align="center" width="95%">
+        <thead>
+            <tr>
+                <th>Nro</th>
+                <th>Socio</th>
+                <th>Total Depósitos (Bs.)</th>
+                <th>Total Retiros (Bs.)</th>
+                <th>Saldo Actual (Bs.)</th>
+                <th>Movimientos</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in resumenes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ r.socio }}</td>
+                <td>{{ r.total_depositos|floatformat:2 }}</td>
+                <td>{{ r.total_retiros|floatformat:2 }}</td>
+                <td><b>{{ r.saldo|floatformat:2 }}</b></td>
+                <td>{{ r.cantidad }}</td>
+                <td>
+                    <a href="{% url 'extracto_socio' r.socio.id %}">Extracto</a> |
+                    <a href="{% url 'depositar_socio' r.socio.id %}">Depositar</a> |
+                    <a href="{% url 'retirar_socio' r.socio.id %}">Retirar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" align="center">No hay socios registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% if resumenes %}
+        <tfoot>
+            <tr>
+                <td colspan="2"><b>Totales</b></td>
+                <td><b>{{ total_depositos|floatformat:2 }}</b></td>
+                <td><b>{{ total_retiros|floatformat:2 }}</b></td>
+                <td><b>{{ total_saldo|floatformat:2 }}</b></td>
+                <td colspan="2"></td>
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</body>
+</html>
