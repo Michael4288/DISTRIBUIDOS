@@ -6,6 +6,7 @@ from admins.models import Cajera, Socio
 
 
 class FormDeposito(forms.Form):
+    
     socio = forms.ModelChoiceField(
         queryset=Socio.objects.select_related('persona').all(),
         label='Socio:',

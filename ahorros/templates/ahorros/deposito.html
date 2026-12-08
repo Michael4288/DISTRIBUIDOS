@@ -7,15 +7,19 @@
 </head>
 <body>
     <p>
-        <a href="{% url 'index_ahorros' %}">Movimientos de Ahorros</a> |
         <a href="{% url 'nuevo_deposito' %}">Nuevo Depósito</a> |
+        <br>
         <a href="{% url 'nuevo_retiro' %}">Nuevo Retiro</a> |
-        <a href="{% url 'saldos_socios' %}">Saldos por Socio</a>
+        <br>
+        <a href="{% url 'index_ahorros' %}">Movimientos de Ahorros</a> |
+        <br>
+        <a href="{% url 'saldos_socios' %}">Saldos por Socio</a> |
+        <br>
+        <a href="{% url 'index_prestamos' %}">Préstamos</a> |
     </p>
     <hr>
 
     <h3>Registrar Depósito de Ahorro</h3>
-
     {% if resumen_socio %}
     <p>
         Socio seleccionado: {{ resumen_socio.socio }}<br>
